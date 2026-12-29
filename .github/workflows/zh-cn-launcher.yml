@@ -31,6 +31,9 @@ jobs:
           rustup default stable
           rustc --version
 
+      - name: Check launcher translations
+        run: node tools/i18n-check.mjs
+
       - name: Build launcher and Rust binaries
         env:
           RUSTFLAGS: -C target-feature=+crt-static --remap-path-prefix=${{ github.workspace }}=vimp
