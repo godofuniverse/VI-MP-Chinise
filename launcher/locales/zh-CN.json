@@ -415,7 +415,7 @@
   "upd.updated": "已安装 v{latest}。重启 VI:MP 后即可使用。",
   "upd.error": "{cur} 检查失败：{error}",
   "upd.off": "{cur} 自动检查已关闭。",
-  "upd.dev": "这是从仓库构建的开发版本，不会自动更新。",
+  "upd.dev": "{cur} 是从源码仓库构建的开发版本，不会自动更新。",
   "updf.out": "已发布 v{version}",
   "updf.resume": "恢复自动更新",
   "updf.resume.title": "取消版本固定并恢复此前的更新方式",
@@ -622,4 +622,3 @@
   "mac.address": "请输入有效的 IPv4 地址或主机名及端口。已保存列表可能已满。",
   "mac.copied": "已复制服务器地址。"
 }
-
