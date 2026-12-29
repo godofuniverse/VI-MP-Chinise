@@ -1,0 +1,49 @@
+name: Simplified Chinese client build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'client/**'
+      - 'third_party/**'
+      - 'tools/fetch-vicehook.ps1'
+      - 'tools/fetch-opus.ps1'
+      - 'cli/Cargo.toml'
+      - '.github/workflows/zh-cn-client.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-client:
+    name: Build VI:MP client (vimp.asi)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install ViceHook SDK
+        shell: pwsh
+        run: ./tools/fetch-vicehook.ps1 -Dest "$env:RUNNER_TEMP/vicehook"
+
+      - name: Fetch libopus
+        shell: pwsh
+        run: ./tools/fetch-opus.ps1
+
+      - name: Configure client
+        run: cmake -S client -B build/client -A x64 -DVICEHOOK_DIR="$env:RUNNER_TEMP/vicehook"
+
+      - name: Build client
+        run: cmake --build build/client --config Release --target vimp --parallel
+
+      - name: Upload client
+        uses: actions/upload-artifact@v4
+        with:
+          name: VI-MP-0.3.9-Simplified-Chinese-client
+          path: build/client/Release/vimp.asi
+          if-no-files-found: error
+          retention-days: 30
