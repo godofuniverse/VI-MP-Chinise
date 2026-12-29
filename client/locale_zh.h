@@ -30,6 +30,6 @@ inline const std::map<std::string,std::string>& words(){
  };
  return w;
 }
-inline std::string tr(const std::string& s){if(!chinese())return s;auto i=words().find(s);return i==words().end()?s:i->second;}
+inline std::string tr(const std::string& s){if(!chinese())return s;auto i=words().find(s);if(i!=words().end())return i->second;const std::string suffix=" (restart)";if(s.size()>suffix.size()&&s.compare(s.size()-suffix.size(),suffix.size(),suffix)==0)return tr(s.substr(0,s.size()-suffix.size()))+"（重启后生效）";return s;}
 inline void menu(kit::MenuView& v){if(!chinese())return;v.title=tr(v.title);v.pages=tr(v.pages);v.status=tr(v.status);for(auto& r:v.rows){r.group=tr(r.group);r.label=tr(r.label);r.value=tr(r.value);r.hint=tr(r.hint);}}
 } // namespace vimp_locale
