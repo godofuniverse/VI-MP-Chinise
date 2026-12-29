@@ -14,14 +14,22 @@
 
 > **重要说明：** VI:MP 仍处于早期实验阶段，可能存在故障。请备份游戏存档。本项目与 Rockstar Games、Take-Two Interactive 无关联，也不包含 GTA VI 游戏文件。你必须自行拥有游戏和可运行游戏的运行环境。
 
-## 下载简体中文版
+## 下载完整简体中文版
 
-打开本 Fork 的 [Actions 页面](https://github.com/godofuniverse/VI-MP-Chinise/actions)，分别下载最新成功构建的启动器和客户端：
+<badge>完整构建成功</badge>
 
-- **启动器：** `VI-MP-0.3.9-Simplified-Chinese-launcher`，解压后得到 `vimp.exe`。
-- **游戏客户端：** [最新成功的客户端构建](https://github.com/godofuniverse/VI-MP-Chinise/actions/runs/52504745172)，Artifact 名称为 `VI-MP-0.3.9-Simplified-Chinese-client`，解压后得到 `vimp.asi`。
+[打开完整整合包构建页面](https://github.com/godofuniverse/VI-MP-Chinise/actions/runs/52506347263)，下载 Artifact：
 
-注意：这两个 Artifact 目前是分开的自动构建产物。客户端 Artifact 只有 `vimp.asi`，**不是完整安装包**；不要把它当作完整 VI:MP 发行版，也不要在未配套客户端依赖和文件校验清单的情况下手动覆盖现有运行环境中的插件。完整整合包仍在制作中。
+`VI-MP-0.3.9-Simplified-Chinese-Full-Package`
+
+解压外层 ZIP 后，主要文件是：
+
+- `VI-MP-v0.3.9-windows-x64.zip`：完整 Windows 客户端与启动器，包含 `vimp.exe`、`vimp.asi`、ViceHook、流式文件组件及校验清单。
+- `VI-MP-runtimes-v0.3.9-x64.zip`：JavaScript/C# 脚本运行时。只有需要运行对应脚本时才需要解压到 VI:MP 文件夹。
+- `VI-MP-server-v0.3.9-win64.zip`：独立服务器文件，普通玩家加入服务器不需要。
+- `SHA256SUMS.txt`：文件 SHA-256 校验值。
+
+普通玩家解压 `VI-MP-v0.3.9-windows-x64.zip` 到一个独立文件夹，保持文件结构不变，然后运行其中的 `vimp.exe`。首次快速设置时选择自己的游戏运行环境目录。启动器会在连接时把配套客户端文件安装到运行环境中。
 
 Artifact 默认保留 30 天；过期后需要从 Actions 下载新的成功构建。
 
@@ -38,8 +46,8 @@ Artifact 默认保留 30 天；过期后需要从 Actions 下载新的成功构�
 ## 玩家快速开始
 
 1. 准备 Windows 10/11 64 位系统、自己的 GTA VI 1.0.2.1，以及已经能启动游戏的兼容运行环境。上游目前以 larp 为主要测试环境；VODKA、VIctory、Raptor、Darner 等分支的兼容性请以实际测试为准。
-2. 下载并解压本项目 Actions 中最新成功的简体中文启动器 Artifact。完整整合包发布前，请不要单独替换客户端插件。
-3. 运行 `vimp.exe`，首次启动按快速设置选择运行环境目录、游戏程序和玩家名称。
+2. 下载并解压完整整合包 Artifact，再解压其中的 `VI-MP-v0.3.9-windows-x64.zip` 到独立文件夹。
+3. 运行该文件夹中的 `vimp.exe`，首次启动按快速设置选择运行环境目录、游戏程序和玩家名称。
 4. 在服务器列表选择服务器，或输入服务器 IP:端口进行直连，然后点击 Connect（连接）。
 5. 进入游戏后常用按键：
 
