@@ -795,7 +795,7 @@ void frame(uint64_t now) {
             v.rows.push_back(r);
         }
         vimp_locale::menu(v);
-        kit::menu(v);
+    kit::menu(v);
         return;
     }
     if (!g_status.empty() && now - g_statusAt < 2500) v.status = g_status;
