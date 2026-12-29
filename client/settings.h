@@ -20,6 +20,8 @@
 // Included by vimp.cpp inside its anonymous namespace, after ui.h (it uses g_cfg, g_voice, voiceStart, ui::).
 #pragma once
 
+#include "locale_zh.h"
+
 namespace settings {
 
 struct Choice { std::string value, label; };
@@ -792,6 +794,7 @@ void frame(uint64_t now) {
             r.hint = s.addr;
             v.rows.push_back(r);
         }
+        vimp_locale::menu(v);
         kit::menu(v);
         return;
     }
@@ -827,7 +830,8 @@ void frame(uint64_t now) {
     if (!v.rows.empty()) g_sels[g_page] = std::clamp(g_sels[g_page], 0, static_cast<int>(v.rows.size()) - 1);
     else g_sels[g_page] = 0;
     v.sel = g_sels[g_page];
-    kit::menu(v);
+    vimp_locale::menu(v);
+        kit::menu(v);
 }
 
 }  // namespace settings
