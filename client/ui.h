@@ -18,6 +18,8 @@
 // ui_kit.h and gamewindow.h are included at the top of vimp.cpp.
 #pragma once
 
+#include "locale_zh.h"
+
 namespace ui {
 
 // ---- settings (read once, from vimp.ini or VIMP_*) --------------------------------------------------
@@ -89,11 +91,11 @@ uint64_t g_now = 0;
 // What a player is doing, for the tag and the list (gender-neutral words), and its colour (0: none).
 std::string stateText(const Remote& rm, uint64_t now, uint32_t& colour) {
     colour = 0;
-    if (rm.haveHealth && rm.dead) { colour = kit::kDanger; return "down"; }
-    if (now - rm.lastShot < 400) { colour = kit::kSunset; return "shooting"; }
-    if (rm.aiming) { colour = kit::kSunset; return "aiming"; }
-    if (rm.vehNet) return rm.seat < 0 ? "driving" : "passenger";
-    if (rm.weapon) { colour = kit::kSunset; return "armed"; }
+    if (rm.haveHealth && rm.dead) { colour = kit::kDanger; return vimp_locale::tr("down"); }
+    if (now - rm.lastShot < 400) { colour = kit::kSunset; return vimp_locale::tr("shooting"); }
+    if (rm.aiming) { colour = kit::kSunset; return vimp_locale::tr("aiming"); }
+    if (rm.vehNet) return rm.seat < 0 ? vimp_locale::tr("driving") : vimp_locale::tr("passenger");
+    if (rm.weapon) { colour = kit::kSunset; return vimp_locale::tr("armed"); }
     return "";
 }
 
@@ -284,7 +286,7 @@ void drawJoinScreen(Ped me, bool meValid, uint64_t now) {
 
     if (!g_refused.empty()) {
         j.phase = 5;
-        j.headline = "CONNECTION REFUSED";
+        j.headline = vimp_locale::tr("CONNECTION REFUSED");
         j.detail = g_refused;
     } else if (g_myId < 0) {
         if (j.log.empty()) {
@@ -293,14 +295,14 @@ void drawJoinScreen(Ped me, bool meValid, uint64_t now) {
         }
         if (!g_connecting.empty()) {
             j.phase = 1;
-            j.headline = "CONNECTING";
+            j.headline = vimp_locale::tr("CONNECTING");
             j.detail = g_connecting;
             j.progress = 0.18f + 0.07f * (0.5f + 0.5f * std::sin(static_cast<float>(now % 2400) / 2400.f * 3.14159f));
             j.log.push_back(g_connecting);
         } else {
             j.phase = 0;
-            j.headline = "FETCHING SERVER";
-            j.detail = "Contacting the server and waiting for a slot...";
+            j.headline = vimp_locale::tr("FETCHING SERVER");
+            j.detail = vimp_locale::tr("Contacting the server and waiting for a slot...");
             j.progress = 0.1f + 0.06f * (0.5f + 0.5f * std::sin(static_cast<float>(now % 1800) / 1800.f * 3.14159f));
         }
     } else if (g_cfg.scripts && scripts::joinBusy()) {
@@ -310,23 +312,23 @@ void drawJoinScreen(Ped me, bool meValid, uint64_t now) {
         j.progress = 0.22f + 0.48f * dl + 0.28f * st;
         if (jp.startedCount < jp.resourceCount) {
             j.phase = jp.fileCount > 0 ? 2 : 2;
-            j.headline = jp.startedCount == 0 ? "DOWNLOADING RESOURCES" : "LOADING RESOURCES";
+            j.headline = vimp_locale::tr(jp.startedCount == 0 ? "DOWNLOADING RESOURCES" : "LOADING RESOURCES");
             if (!jp.current.empty()) j.detail = jp.current;
             else j.detail = std::to_string(jp.fileCount) + " files from " + std::to_string(jp.resourceCount) + " resources";
         } else {
             j.phase = 3;
-            j.headline = "STARTING RESOURCES";
+            j.headline = vimp_locale::tr("STARTING RESOURCES");
             j.detail = std::to_string(jp.startedCount) + " / " + std::to_string(jp.resourceCount) + " resources";
         }
         if (j.log.empty()) j.log.push_back("Requesting resources...");
     } else {
         j.phase = 4;
-        j.headline = "ENTERING WORLD";
-        j.detail = worldReady(me, meValid) ? "Almost there..." : "Loading map and assets...";
+        j.headline = vimp_locale::tr("ENTERING WORLD");
+        j.detail = vimp_locale::tr(worldReady(me, meValid) ? "Almost there..." : "Loading map and assets...");
         j.progress = worldReady(me, meValid) ? 0.97f : 0.88f;
         if (j.log.empty()) j.log.push_back("Handshake complete");
     }
-    kit::joinScreen(j);
+    j.detail = vimp_locale::tr(j.detail);\n    for (auto& line : j.log) line = vimp_locale::tr(line);\n    kit::joinScreen(j);
 }
 
 // ---- connection badge (bottom left) -------------------------------------------------------------------
@@ -370,10 +372,10 @@ void badge(uint64_t now) {
     liftOverMap(now);
     int link = g_lost.dropped ? 4 : !g_refused.empty() ? 3 : (g_myId < 0 ? 0 : (g_lastPong && now - g_lastPong > 6000 ? 2 : 1));
     if (link != g_link) {
-        if (link == 1 && g_link != 1) notice("", "Connected to " + g_cfg.server, kit::kOk);
-        if (link == 2) notice("", "Lost the connection to the server", kit::kDanger);
-        if (link == 3) notice("", "The server refused the connection", kit::kDanger);
-        if (link == 4) notice("", "Disconnected: the server stopped answering", kit::kDanger);
+        if (link == 1 && g_link != 1) notice("", vimp_locale::tr("Connected to ") + g_cfg.server, kit::kOk);
+        if (link == 2) notice("", vimp_locale::tr("Lost the connection to the server"), kit::kDanger);
+        if (link == 3) notice("", vimp_locale::tr("The server refused the connection"), kit::kDanger);
+        if (link == 4) notice("", vimp_locale::tr("Disconnected: the server stopped answering"), kit::kDanger);
         g_link = link;
         g_linkSince = now;
     }
