@@ -328,7 +328,9 @@ void drawJoinScreen(Ped me, bool meValid, uint64_t now) {
         j.progress = worldReady(me, meValid) ? 0.97f : 0.88f;
         if (j.log.empty()) j.log.push_back("Handshake complete");
     }
-    j.detail = vimp_locale::tr(j.detail);\n    for (auto& line : j.log) line = vimp_locale::tr(line);\n    kit::joinScreen(j);
+    j.detail = vimp_locale::tr(j.detail);
+    for (auto& line : j.log) line = vimp_locale::tr(line);
+    kit::joinScreen(j);
 }
 
 // ---- connection badge (bottom left) -------------------------------------------------------------------
