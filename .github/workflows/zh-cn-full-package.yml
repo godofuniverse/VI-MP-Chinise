@@ -91,7 +91,7 @@ jobs:
 
       - name: Package complete Windows distribution
         run: |
-          $version = (Select-String -Path cli/Cargo.toml -Pattern '^version\\s*=\\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          $version = (Select-String -Path cli/Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
           if (-not $version) { throw 'Could not read the VI:MP version' }
           ./tools/package-release.ps1 -Version $version -ViceHook $env:VICEHOOK_DIR -Out dist
           if ($LASTEXITCODE) { throw 'package-release failed' }
