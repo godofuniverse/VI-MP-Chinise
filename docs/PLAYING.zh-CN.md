@@ -1,6 +1,6 @@
 # VI:MP 简体中文玩家指南
 
-本指南说明如何准备环境、获取简体中文启动器、连接服务器，以及遇到问题时如何收集诊断信息。VI:MP 仍处于实验阶段，安装前请备份存档。
+本指南说明如何准备环境、安装简体中文整合包、连接服务器，以及遇到问题时如何收集诊断信息。VI:MP 仍处于实验阶段，安装前请备份存档。
 
 ## 一、运行条件
 
@@ -9,20 +9,26 @@
 - 已经能够独立启动 GTA VI 的游戏运行环境。上游主要在 larp 上测试；VODKA、VIctory、Raptor、Darner 等分支可能可用，但不能保证每个版本都兼容。
 - VI:MP 不包含游戏文件，也不会替你安装游戏运行环境。
 
-## 二、获取简体中文构建
+## 二、下载和解压完整简体中文版
 
-1. 打开 [本 Fork 的 GitHub Actions](https://github.com/godofuniverse/VI-MP-Chinise/actions)。
-2. 进入最新一次状态为 **Success** 的 **Simplified Chinese launcher** 工作流。
-3. 下载 Artifact `VI-MP-0.3.9-Simplified-Chinese-launcher`，解压得到 `vimp.exe`。
-4. 游戏客户端另有独立构建：[打开客户端构建页面](https://github.com/godofuniverse/VI-MP-Chinise/actions/runs/52504745172)，下载 `VI-MP-0.3.9-Simplified-Chinese-client`，解压得到 `vimp.asi`。
+1. 打开[完整整合包构建页面](https://github.com/godofuniverse/VI-MP-Chinise/actions/runs/52506347263)。
+2. 在 Artifacts 区域下载 `VI-MP-0.3.9-Simplified-Chinese-Full-Package`。
+3. 解压外层 ZIP，找到 `VI-MP-v0.3.9-windows-x64.zip`。
+4. 再把这个 Windows ZIP 解压到一个独立文件夹，例如 `D:\\Games\\VI-MP`。保持里面的文件和文件夹结构，不要只抽出 `vimp.exe` 或 `vimp.asi`。
+5. 运行文件夹中的 `vimp.exe`。
 
-**重要：** 客户端 Artifact 目前只有 `vimp.asi`，不是完整安装包。VI:MP 的客户端安装还涉及 ViceHook、流式文件组件及文件校验清单。完整整合包完成前，不要只把这个 `.asi` 文件手动覆盖到 VODKA/LARP 的插件目录，也不要把两个 Artifact 当成可独立运行的完整版本。
+完整包已包含启动器、游戏客户端 `vimp.asi`、ViceHook、流式文件组件和客户端校验清单。不要再用早先单独构建的 `vimp.asi` 覆盖整合包里的文件。
 
-Artifact 是自动构建产物，默认只保留 30 天；过期后需要下载新的成功构建。
+外层 ZIP 还包含：
+- `VI-MP-runtimes-v0.3.9-x64.zip`：只在需要 JavaScript/C# 脚本运行时时解压到 VI:MP 文件夹。
+- `VI-MP-server-v0.3.9-win64.zip`：独立服务器包，普通玩家不需要。
+- `SHA256SUMS.txt`：校验文件。
+
+Artifact 默认只保留 30 天；过期后需要下载新的成功构建。
 
 ## 三、选择简体中文
 
-启动器的语言在 **Settings（设置）→ Language（语言）** 中选择 **简体中文**。如果语言列表没有显示中文，请确认运行的是本 Fork 的最新启动器构建，而不是上游原版或此前下载的旧版 `vimp.exe`。
+启动器的语言在 **Settings（设置）→ Language（语言）** 中选择 **简体中文**。
 
 游戏客户端默认跟随 Windows 显示语言。也可以通过 Windows 环境变量设置：
 
@@ -36,8 +42,8 @@ Artifact 是自动构建产物，默认只保留 30 天；过期后需要下载�
 首次启动时按界面提示配置：
 
 1. 选择你实际使用的游戏运行环境类型。
-2. 选择运行环境所在目录，而不是随意选择下载压缩包目录。
-3. 如果启动器无法自动找到游戏程序，手动选择 `game_scarlett_master.exe`。
+2. 选择运行环境所在目录，而不是游戏可执行文件或下载压缩包目录。对于 VODKA，应选择包含 `vodka.exe` 的 VODKA 运行环境文件夹。
+3. 如果启动器无法自动找到游戏程序，再按提示手动选择 `game_scarlett_master.exe`。
 4. 设置多人游戏中显示的玩家名称。
 5. 保存设置。
 
