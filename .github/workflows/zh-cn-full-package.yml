@@ -1,0 +1,109 @@
+name: Simplified Chinese full package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'client/**'
+      - 'cli/**'
+      - 'proto/**'
+      - 'tools/fetch-*.ps1'
+      - 'tools/package-release.ps1'
+      - 'third_party/vicehook-patches/**'
+      - '.github/workflows/zh-cn-full-package.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  VICEHOOK_REPO: https://github.com/ACDevkit/vicehook
+  VICEHOOK_COMMIT: ca2620d665cec897908921f0de695bd77e7951a2
+
+jobs:
+  package:
+    name: Build complete VI:MP Windows package
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Fetch pinned dependencies
+        run: |
+          ./tools/fetch-opus.ps1
+          ./tools/fetch-v8.ps1
+          ./tools/fetch-node.ps1
+          ./tools/fetch-dotnet.ps1
+
+      - name: Build patched ViceHook and loader
+        run: |
+          $vh = Join-Path $env:RUNNER_TEMP 'vicehook'
+          git -c init.defaultBranch=main init -q $vh
+          git -C $vh config core.autocrlf false
+          git -C $vh fetch -q --depth 1 $env:VICEHOOK_REPO $env:VICEHOOK_COMMIT
+          git -C $vh checkout -q FETCH_HEAD
+          Get-ChildItem third_party/vicehook-patches/*.patch | Sort-Object Name | ForEach-Object {
+            git -C $vh apply --whitespace=nowarn $_.FullName
+            if ($LASTEXITCODE) { throw "ViceHook patch $($_.Name) failed" }
+          }
+          cmake -S $vh -B "$vh/build" -A x64
+          if ($LASTEXITCODE) { throw 'ViceHook configure failed' }
+          cmake --build "$vh/build" --config Release --parallel --target ViceHook ViceHookLoader
+          if ($LASTEXITCODE) { throw 'ViceHook build failed' }
+          "VICEHOOK_DIR=$vh" >> $env:GITHUB_ENV
+
+      - name: Build launcher and server binaries
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static --remap-path-prefix=${{ github.workspace }}=vimp
+        run: |
+          cargo build --release --locked
+          if ($LASTEXITCODE) { throw 'Rust release build failed' }
+
+      - name: Build game client and scripting runtimes
+        env:
+          CL: /MP
+        run: |
+          cmake -S client -B build/client -A x64 "-DVICEHOOK_DIR=$env:VICEHOOK_DIR" -DVIMP_JS=ON -DVIMP_CSHARP=ON
+          if ($LASTEXITCODE) { throw 'client configure failed' }
+          cmake --build build/client --config Release --parallel --target vimp vimp_stream
+          if ($LASTEXITCODE) { throw 'client build failed' }
+          if (-not (Test-Path build/client/Release/cs/CitizenFX.Core.Client.dll)) { throw 'client C# API missing' }
+          if (-not (Test-Path build/client/Release/cs/vimp-cs.exe)) { throw 'client C# host missing' }
+          dotnet build dotnet/CitizenFX.Core.Server -c Release -nologo -v q -o target/release/cs
+          if ($LASTEXITCODE) { throw 'server C# host build failed' }
+
+      - name: Package complete Windows distribution
+        run: |
+          $version = (Select-String -Path cli/Cargo.toml -Pattern '^version\\s*=\\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if (-not $version) { throw 'Could not read the VI:MP version' }
+          ./tools/package-release.ps1 -Version $version -ViceHook $env:VICEHOOK_DIR -Out dist
+          if ($LASTEXITCODE) { throw 'package-release failed' }
+
+      - name: Upload full package
+        uses: actions/upload-artifact@v4
+        with:
+          name: VI-MP-0.3.9-Simplified-Chinese-Full-Package
+          path: |
+            dist/VI-MP-v*-windows-x64.zip
+            dist/VI-MP-runtimes-v*-x64.zip
+            dist/VI-MP-server-v*-win64.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
