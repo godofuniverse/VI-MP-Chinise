@@ -4,7 +4,7 @@ The launcher (`vimp.exe`'s window) shows its texts in the player's language: the
 **Settings > Language**, or Windows' own when that is **Automatic**. Any text a language does not have yet
 shows in English, so a translation can be added a piece at a time.
 
-Today: English, Español, Português (Brasil), Français, Deutsch, Italiano. They are first versions and still want a
+Today: English, Español, Português (Brasil), Français, Deutsch, Italiano and 简体中文. They are first versions and still want a
 native speaker's read: fixes are as welcome as new languages.
 
 ## Where the texts are
@@ -89,5 +89,7 @@ changes its meaning, give it a new key, so the old translations drop out (and sh
 saying the old thing.
 
 What is not translated yet: the messages that `vimp.exe` itself sends (the notices at the bottom left, the
-quick setup's checks, errors), the `vimp` command line, the in-game interface (F2 menu, chat, notices) and
-vimp.app.
+quick setup's checks, errors), the `vimp` command line, most of the in-game interface (F2 menu, chat, notices) and
+vimp.app. The game's pause-menu Disconnect and Quit confirmation entries have a separate, small language table in
+`client/pausemenu_lang.h`; Simplified Chinese is already included there. The launcher JSON files do not translate
+these in-game strings.
