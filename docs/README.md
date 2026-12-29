@@ -4,7 +4,7 @@ Start with the row that describes you. Every document is listed once, under the 
 
 | I want to... | Start here |
 |---|---|
-| Play on a server | [PLAYING.md](PLAYING.md) |
+| Play on a server | [PLAYING.md](PLAYING.md) · [简体中文玩家指南](PLAYING.zh-CN.md) |
 | Host a server | [HOSTING.md](HOSTING.md) |
 | Write a resource (scripts) for a server | [RESOURCES.md](RESOURCES.md) |
 | Change VI:MP itself | [../CONTRIBUTING.md](../CONTRIBUTING.md), then [BUILDING.md](BUILDING.md) |
